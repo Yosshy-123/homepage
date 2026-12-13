@@ -17,23 +17,13 @@ export const projects: readonly Project[] = [
     href: "https://github.com/Yosshy-123/KAeRU-Log",
   },
   {
-    title: "AuroraTube",
-    description: "See the AuroraTube repository for details.",
-    href: "https://github.com/AuroraTube/AuroraTube",
-  },
-  {
-    title: "chocochat",
-    description: "See the chocochat repository for details.",
-    href: "https://github.com/Yosshy-123/chocochat",
-  },
-  {
     title: "Qiita-Glyph",
     description: "Visualize your Qiita activity as a single SVG",
     href: "https://github.com/Yosshy-123/Qiita-Glyph",
   },
   {
-    title: "gas-file-share-app",
-    description: "See the gas-file-share-app repository for details.",
-    href: "https://github.com/Yosshy-123/gas-file-share-app",
+    title: "Yoroxy",
+    description: "A web proxy with a tabbed browser UI.",
+    href: "https://github.com/Yosshy-123/Yoroxy",
   },
 ] as const
