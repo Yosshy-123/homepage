@@ -12,6 +12,11 @@ export const projects: readonly Project[] = [
     href: "https://github.com/Yosshy-123/homepage",
   },
   {
+    title: "youtube-stream-api",
+    description: "Speed-first API: video ID in, googlevideo stream URLs out (JSON), all qualities",
+    href: "https://github.com/Yosshy-123/youtube-stream-api",
+  },
+  {
     title: "KAeRU-Log",
     description: "Lightweight real-time chat powered by Redis",
     href: "https://github.com/Yosshy-123/KAeRU-Log",
