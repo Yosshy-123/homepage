@@ -7,14 +7,14 @@ import type { Project } from '../types/project'
 
 export const projects: readonly Project[] = [
   {
-    title: "homepage",
-    description: "My homepage",
-    href: "https://github.com/Yosshy-123/homepage",
-  },
-  {
     title: "youtube-stream-api",
     description: "Speed-first API: video ID in, googlevideo stream URLs out (JSON), all qualities",
     href: "https://github.com/Yosshy-123/youtube-stream-api",
+  },
+  {
+    title: "homepage",
+    description: "My homepage",
+    href: "https://github.com/Yosshy-123/homepage",
   },
   {
     title: "KAeRU-Log",
