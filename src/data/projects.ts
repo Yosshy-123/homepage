@@ -8,7 +8,7 @@ import type { Project } from '../types/project'
 export const projects: readonly Project[] = [
   {
     title: "youtube-stream-api",
-    description: "Speed-first API: video ID in, googlevideo stream URLs out (JSON), all qualities",
+    description: "Speed-first API: video ID in, adaptive stream URLs out (JSON)",
     href: "https://github.com/Yosshy-123/youtube-stream-api",
   },
   {
