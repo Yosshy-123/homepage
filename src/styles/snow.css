@@ -1,39 +1,56 @@
-/* Above the waterline. */
+/* Above the waterline: fills the first screen, with a strip of water showing below. */
 .snow {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: min(82svh, 46rem);
-  padding-top: clamp(1.5rem, 6vh, 4rem);
+  min-height: calc(100svh - var(--peek));
+  padding-top: clamp(1rem, 5svh, 4rem);
   background: var(--snow);
+
+  h1 {
+    margin-bottom: min(2rem, 3svh);
+    font-size: max(4rem, min(23vw, 30svh, 17rem));
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: .82;
+    letter-spacing: -.005em;
+  }
+
+  .role { max-width: 24ch; font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 650; line-height: 1.25; text-wrap: balance; }
+  .bio { max-width: 34ch; margin-top: .75rem; text-wrap: pretty; }
+
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin-top: 1.25rem; }
+  nav a { padding-block: .5rem; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  nav a:hover { color: var(--water); text-decoration-thickness: .3em; }
 }
-
-h1 {
-  margin-bottom: 2rem;
-  font-size: clamp(5rem, 23vw, 17rem);
-  font-weight: 800;
-  font-stretch: 75%;
-  line-height: .82;
-  letter-spacing: -.005em;
-}
-
-.role { max-width: 24ch; font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 650; line-height: 1.25; text-wrap: balance; }
-.bio { max-width: 34ch; margin-top: .75rem; text-wrap: pretty; }
-
-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin-top: 1.25rem; }
-nav a { padding-block: .5rem; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: .35em; }
-nav a:hover { color: var(--water); text-decoration-thickness: .3em; }
 
 /* The -2px sinks the feet into the water so no white seam shows. */
-.bear { display: block; align-self: flex-end; width: var(--bear); height: auto; margin: 2rem var(--edge) -2px 0; }
+.bear { display: block; align-self: flex-end; width: var(--bear); height: auto; margin: 1rem var(--edge) -2px 0; }
+
+/* Wide or sideways screens: the bear sits beside the text, so it adds no height. */
+@media (min-width: 48rem), (min-width: 35rem) and (orientation: landscape) {
+  .bear { position: absolute; right: var(--edge); bottom: -2px; margin: 0; }
+  .intro { padding-bottom: 1rem; }
+}
+
+/* Very short screens. */
+@media (max-height: 26rem) {
+  .snow { padding-top: .5rem; }
+  .snow .bio { margin-top: .25rem; }
+  .snow nav { margin-top: .25rem; }
+}
 
 /* Keeps the black bear visible in high-contrast themes. */
 @media (forced-colors: active) {
   .bear { background: #fff; forced-color-adjust: none; }
 }
 
-.missing .snow { min-height: 75svh; }
-
-@media (max-width: 40rem) {
-  .snow { min-height: 0; }
+/* Browsers without svh units (before Safari 15.4). */
+@supports not (height: 1svh) {
+  :root { --bear: clamp(12rem, 40vw, 30rem); --peek: 6rem; }
+  .snow { min-height: calc(100vh - var(--peek)); }
+  .snow h1 { font-size: clamp(4rem, 23vw, 17rem); }
 }
+
+.missing .snow { min-height: 75svh; }

@@ -23,7 +23,8 @@ Output directory:  dist
 | `src/data/` | Text and links (`projects.ts` is generated daily) |
 | `src/templates/` | HTML, rendered at build time |
 | `src/styles/` | Design tokens and the two halves of the page |
-| `src/assets/bear.svg` | Logo (copy shape changes into `public/favicon.svg`) |
-| `public/` | Icons, social image, headers |
+| `src/assets/logo.svg` | Logo |
+| `build/` | Vite plugin (prerender) |
+| `public/` | Headers, robots, sitemap, favicon.ico, PNG images (re-export by hand if the logo changes) |
 
 [![Built with Cloudflare](https://workers.cloudflare.com/built-with-cloudflare.svg)](https://cloudflare.com)

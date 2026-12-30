@@ -1,4 +1,4 @@
-// Manually maintained — NOT touched by scripts/update-content.mjs.
+// Manually maintained — NOT touched by scripts/update-content.ts.
 // Add or edit external profile links (Qiita, Discord, etc.) here directly.
 import type { ExternalLinkItem } from '../types/externalLink'
 
@@ -15,4 +15,4 @@ export const externalLinks: readonly ExternalLinkItem[] = [
     label: 'Discord',
     url: 'https://discord.gg/QcrEzNtgVc',
   },
-] as const
+]

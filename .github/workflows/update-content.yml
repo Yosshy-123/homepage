@@ -34,7 +34,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: Yosshy-123
-        run: node scripts/update-content.mjs
+        run: node scripts/update-content.ts
 
       - name: Verify generated file type-checks
         run: npm run typecheck

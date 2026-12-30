@@ -1,5 +1,5 @@
 // AUTO-GENERATED FILE — do not edit by hand.
-// Regenerated daily by `scripts/update-content.mjs` (see
+// Regenerated daily by `scripts/update-content.ts` (see
 // .github/workflows/update-content.yml), which pulls the pinned
 // repositories from https://github.com/Yosshy-123.
 // Any manual edits made here will be overwritten on the next run.
@@ -31,4 +31,4 @@ export const projects: readonly Project[] = [
     description: "A web proxy with a tabbed browser UI.",
     href: "https://github.com/Yosshy-123/Yoroxy",
   },
-] as const
+]

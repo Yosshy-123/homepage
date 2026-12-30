@@ -1,6 +1,26 @@
 // All GitHub API access for the content-sync script lives in this module.
 
-import { USERNAME, TOKEN, MAX_PROJECTS, REQUEST_TIMEOUT_MS } from './config.mjs'
+import { USERNAME, TOKEN, MAX_PROJECTS, REQUEST_TIMEOUT_MS } from './config.ts'
+import type { Project } from '../../src/types/project.ts'
+
+interface PinnedResponse {
+  errors?: unknown
+  data?: {
+    user?: {
+      pinnedItems?: { nodes: ({ name: string; description: string | null; url: string; isFork: boolean } | null)[] }
+    }
+  }
+}
+
+interface RestRepo {
+  name: string
+  description: string | null
+  html_url: string
+  fork: boolean
+  archived: boolean
+  stargazers_count: number
+  pushed_at: string
+}
 
 const API_HEADERS = {
   Accept: 'application/vnd.github+json',
@@ -11,7 +31,7 @@ const API_HEADERS = {
 }
 
 /** Fetch JSON from `url`, aborting if the request hangs longer than REQUEST_TIMEOUT_MS. */
-async function fetchJson(url, options = {}) {
+async function fetchJson<T>(url: string, options: RequestInit = {}): Promise<T> {
   const controller = new AbortController()
   const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
 
@@ -23,14 +43,14 @@ async function fetchJson(url, options = {}) {
       throw new Error(`Request to ${url} failed: ${response.status} ${response.statusText}\n${body}`)
     }
 
-    return await response.json()
+    return (await response.json()) as T
   } finally {
     clearTimeout(timeoutId)
   }
 }
 
 /** Defence in depth: only ever accept links that actually point at github.com. */
-function isGitHubUrl(url) {
+function isGitHubUrl(url: string) {
   try {
     return new URL(url).hostname === 'github.com'
   } catch {
@@ -38,7 +58,7 @@ function isGitHubUrl(url) {
   }
 }
 
-function toProject({ title, description, href }) {
+function toProject(title: string, description: string | null, href: string): Project {
   return {
     title,
     description: description?.trim() || `See the ${title} repository for details.`,
@@ -67,7 +87,7 @@ async function fetchPinnedRepos() {
     }
   `
 
-  const data = await fetchJson('https://api.github.com/graphql', {
+  const data = await fetchJson<PinnedResponse>('https://api.github.com/graphql', {
     method: 'POST',
     headers: { ...API_HEADERS, 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, variables: { login: USERNAME } }),
@@ -80,13 +100,14 @@ async function fetchPinnedRepos() {
   const nodes = data?.data?.user?.pinnedItems?.nodes ?? []
 
   return nodes
-    .filter((repo) => repo && !repo.isFork && isGitHubUrl(repo.url))
-    .map((repo) => toProject({ title: repo.name, description: repo.description, href: repo.url }))
+    .flatMap((repo) =>
+      repo && !repo.isFork && isGitHubUrl(repo.url) ? [toProject(repo.name, repo.description, repo.url)] : [],
+    )
 }
 
 /** Fallback: the most-starred, most-recently-pushed public repos the user owns. */
 async function fetchTopOwnedRepos() {
-  const repos = await fetchJson(
+  const repos = await fetchJson<RestRepo[]>(
     `https://api.github.com/users/${USERNAME}/repos?type=owner&sort=pushed&per_page=100`,
     { headers: API_HEADERS },
   )
@@ -100,7 +121,7 @@ async function fetchTopOwnedRepos() {
       return new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime()
     })
     .slice(0, MAX_PROJECTS)
-    .map((repo) => toProject({ title: repo.name, description: repo.description, href: repo.html_url }))
+    .map((repo) => toProject(repo.name, repo.description, repo.html_url))
 }
 
 /**
@@ -108,14 +129,14 @@ async function fetchTopOwnedRepos() {
  * repositories, falling back to their most notable owned repos if pinned
  * items can't be fetched (e.g. no token available).
  */
-export async function fetchProjects() {
+export async function fetchProjects(): Promise<Project[]> {
   try {
     const pinned = await fetchPinnedRepos()
     if (pinned && pinned.length > 0) {
       return pinned.slice(0, MAX_PROJECTS)
     }
   } catch (error) {
-    console.warn(`Could not fetch pinned repos via GraphQL, falling back to REST API.\n${error.message}`)
+    console.warn(`Could not fetch pinned repos via GraphQL, falling back to REST API.\n${error instanceof Error ? error.message : error}`)
   }
 
   return fetchTopOwnedRepos()

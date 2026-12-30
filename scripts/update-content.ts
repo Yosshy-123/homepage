@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Regenerates src/data/projects.ts from the pinned GitHub repositories of
- * the account configured in scripts/lib/config.mjs (GITHUB_USERNAME).
+ * the account configured in scripts/lib/config.ts (GITHUB_USERNAME).
  *
  * Run by .github/workflows/update-content.yml on a daily schedule, or
  * locally:
  *
- *   GITHUB_TOKEN=xxxx node scripts/update-content.mjs
+ *   GITHUB_TOKEN=xxxx node scripts/update-content.ts
  *
  * A token is required to read pinned items (GraphQL); without one the
  * script falls back to the most-starred, most-recently-pushed public repos.
@@ -18,8 +18,8 @@
 import { writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { fetchProjects } from './lib/github.mjs'
-import { generateProjectsSource } from './lib/generate-projects-source.mjs'
+import { fetchProjects } from './lib/github.ts'
+import { generateProjectsSource } from './lib/generate-projects-source.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PROJECTS_FILE = path.join(ROOT, 'src', 'data', 'projects.ts')

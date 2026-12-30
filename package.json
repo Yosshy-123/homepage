@@ -4,14 +4,14 @@
   "version": "1.0.0",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "update:content": "node scripts/update-content.mjs"
+    "update:content": "node scripts/update-content.ts"
   },
   "devDependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.2",

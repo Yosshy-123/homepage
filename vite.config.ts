@@ -1,17 +1,10 @@
 import { defineConfig } from 'vite'
-import { render } from './src/templates/render'
+import { prerender } from './build/prerender'
 
 export default defineConfig({
-  plugins: [
-    {
-      name: 'prerender',
-      transformIndexHtml: {
-        order: 'pre',
-        handler: (html, ctx) => render(html, ctx.filename.endsWith('404.html')),
-      },
-    },
-  ],
+  plugins: [prerender()],
   build: {
+    // The CSP only allows same-origin files, so nothing may be inlined as a data: URL.
     assetsInlineLimit: 0,
     rollupOptions: { input: ['index.html', '404.html'] },
   },

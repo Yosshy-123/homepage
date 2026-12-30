@@ -10,7 +10,9 @@
   --gutter: 1.25rem;
   /* Distance from the screen edge to the content column. */
   --edge: max(var(--gutter), (100% - var(--measure)) / 2);
-  --bear: clamp(12rem, 40vw, 30rem);
+  --bear: min(clamp(12rem, 40vw, 30rem), 62svh);
+  /* How much water shows under the first screen. */
+  --peek: min(6rem, 12svh);
 
   color-scheme: light;
   -webkit-text-size-adjust: 100%;

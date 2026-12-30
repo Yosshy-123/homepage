@@ -15,28 +15,37 @@
   pointer-events: none;
 }
 
-.work { position: relative; padding-block: clamp(4rem, 10vw, 8rem) 3rem; }
-h2 { margin-bottom: 1.5rem; color: var(--mist); font-size: 1.25rem; font-weight: 500; }
-ul { list-style: none; border-top: 1px solid var(--rule); }
-li { border-bottom: 1px solid var(--rule); }
+.work {
+  position: relative;
+  padding-block: clamp(4rem, 10vw, 8rem) 3rem;
 
-li a {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  align-items: center;
-  gap: .5rem 2rem;
-  padding: 1.75rem 1rem;
-  text-decoration: none;
+  h2 { margin-bottom: 1.5rem; color: var(--mist); font-size: 1.25rem; font-weight: 500; }
+  ul { list-style: none; border-top: 1px solid var(--rule); }
+  li { border-bottom: 1px solid var(--rule); }
+  h3 { font-size: clamp(1.75rem, 5vw, 3.25rem); font-weight: 750; font-stretch: 75%; line-height: 1.05; overflow-wrap: anywhere; }
+  p { color: var(--mist); text-wrap: pretty; }
+
+  li a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+    gap: .5rem 2rem;
+    padding: 1.75rem 1rem;
+    text-decoration: none;
+  }
+
+  /* The pointed or focused row surfaces as a slab of ice. */
+  li a:is(:hover, :focus-visible) {
+    background: var(--foam);
+    color: var(--water);
+    outline-offset: -6px;
+
+    p { color: var(--ink); }
+  }
+
+  @media (max-width: 40rem) {
+    li a { grid-template-columns: minmax(0, 1fr); padding-inline: .25rem; }
+  }
 }
-h3 { font-size: clamp(1.75rem, 5vw, 3.25rem); font-weight: 750; font-stretch: 75%; line-height: 1.05; overflow-wrap: anywhere; }
-li p { color: var(--mist); text-wrap: pretty; }
-
-/* The pointed or focused row surfaces as a slab of ice. */
-li a:hover, li a:focus-visible { background: var(--foam); color: var(--water); outline-offset: -6px; }
-li a:hover p, li a:focus-visible p { color: var(--ink); }
 
 footer { position: relative; padding-block: 2rem; color: var(--mist); font-size: .875rem; }
-
-@media (max-width: 40rem) {
-  li a { grid-template-columns: minmax(0, 1fr); padding-inline: .25rem; }
-}
