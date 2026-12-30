@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600"><circle cx="800" cy="800" r="800" fill="#fff"/><g transform="translate(111 377)">
+<!-- Rules: line weight 38 (white gap included), ground y=828, one paw shape, one ankle fillet, one far-leg shin curve. -->
+<mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="850"><rect width="1400" height="850" fill="#fff"/><path d="M195 712C285 624 425 540 575 468" fill="none" stroke="#000" stroke-width="76"/></mask>
+<!-- near hind leg and rump -->
+<path d="M450 78C190 78 16 390 16 768C16 806 30 828 58 828H266C288 828 301 818 301 798C301 748 259 712 216 712H195C285 624 425 540 575 468L596 462L614 468C630 420 612 372 594 322C562 232 515 170 450 116Z"/>
+<!-- far hind leg -->
+<path mask="url(#gap)" d="M317 650L340 590L462 510L464 540C478 616 500 677 514 697Q524 712 542 712H545C588 712 630 748 630 798C630 818 617 828 595 828H452C432 828 420 820 412 804Z"/>
+<g fill="none" stroke="#000" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
+<path d="M440 97C600 97 760 106 915 106"/>
+<!-- ear, head, chest, near fore paw -->
+<path d="M938 134A50 50 0 1 1 1009 68Q1020 83 1036 84C1076 89 1135 95 1172 112C1198 125 1208 140 1214 156Q1219 168 1234 169C1264 173 1305 182 1335 191C1348 196 1350 206 1350 220C1346 292 1265 344 1150 347C1060 350 990 385 930 442C858 512 812 596 793 682C785 718 790 731 820 731H828C862 731 884 761 884 809H692C635 745 582 650 580 560C579 522 584 490 596 462"/>
+<!-- far fore leg -->
+<path d="M1040 384C1045 560 1075 672 1106 716Q1116 731 1134 731H1166C1200 731 1222 761 1222 809H1046L866 520"/>
+</g>
+<circle cx="1149" cy="201" r="24"/>
+<path d="M1304 196C1322 186 1358 188 1362 210C1365 232 1345 246 1328 242C1312 238 1302 218 1304 196Z"/>
+</g></svg>

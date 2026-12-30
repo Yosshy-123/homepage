@@ -1,0 +1,29 @@
+:root {
+  --snow: #fff;
+  --ink: #0b1215;
+  --water: #0a4a5c;
+  --foam: #eaf6f7;
+  --mist: #a9ccd2;
+  --rule: #ffffff40;
+
+  --measure: 66rem;
+  --gutter: 1.25rem;
+  /* Distance from the screen edge to the content column. */
+  --edge: max(var(--gutter), (100% - var(--measure)) / 2);
+  --bear: clamp(12rem, 40vw, 30rem);
+
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font: 400 1.0625rem/1.6 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  background: var(--water);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.wrap { width: min(var(--measure), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

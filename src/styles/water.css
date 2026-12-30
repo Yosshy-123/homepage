@@ -1,0 +1,42 @@
+/* Below the waterline. */
+.water { position: relative; flex: 1; overflow: hidden; color: var(--foam); }
+.missing .water { min-height: 25svh; }
+
+.reflection {
+  position: absolute;
+  top: 0;
+  right: var(--edge);
+  width: var(--bear);
+  height: calc(var(--bear) / 4);
+  transform: scaleY(-1);
+  filter: invert(1);
+  opacity: .13;
+  mask-image: repeating-linear-gradient(#000 0 7px, transparent 7px 12px);
+  pointer-events: none;
+}
+
+.work { position: relative; padding-block: clamp(4rem, 10vw, 8rem) 3rem; }
+h2 { margin-bottom: 1.5rem; color: var(--mist); font-size: 1.25rem; font-weight: 500; }
+ul { list-style: none; border-top: 1px solid var(--rule); }
+li { border-bottom: 1px solid var(--rule); }
+
+li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .5rem 2rem;
+  padding: 1.75rem 1rem;
+  text-decoration: none;
+}
+h3 { font-size: clamp(1.75rem, 5vw, 3.25rem); font-weight: 750; font-stretch: 75%; line-height: 1.05; overflow-wrap: anywhere; }
+li p { color: var(--mist); text-wrap: pretty; }
+
+/* The pointed or focused row surfaces as a slab of ice. */
+li a:hover, li a:focus-visible { background: var(--foam); color: var(--water); outline-offset: -6px; }
+li a:hover p, li a:focus-visible p { color: var(--ink); }
+
+footer { position: relative; padding-block: 2rem; color: var(--mist); font-size: .875rem; }
+
+@media (max-width: 40rem) {
+  li a { grid-template-columns: minmax(0, 1fr); padding-inline: .25rem; }
+}
